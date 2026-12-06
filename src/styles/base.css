@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./themes.css";
+@import "./components.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  background-color: var(--ds-bg-primary);
+  color: var(--ds-text-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.selectable {
+  user-select: text;
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-purple);
+  outline-offset: 1px;
+}
+
+/* Subtle desktop scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ds-border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-text-muted);
+}
+
+/* Prose / Markdown rendering inside ChatSurface */
+.gda-prose {
+  user-select: text;
+  color: var(--ds-text-primary);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.gda-prose p {
+  margin: 0.45em 0;
+}
+
+.gda-prose p:first-child {
+  margin-top: 0;
+}
+
+.gda-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.gda-prose h1,
+.gda-prose h2,
+.gda-prose h3,
+.gda-prose h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1em 0 0.45em;
+  color: var(--ds-text-primary);
+}
+
+.gda-prose h1 { font-size: 1.35em; }
+.gda-prose h2 { font-size: 1.18em; }
+.gda-prose h3 { font-size: 1.05em; }
+
+.gda-prose ul,
+.gda-prose ol {
+  margin: 0.45em 0;
+  padding-left: 1.45em;
+}
+
+.gda-prose li {
+  margin: 0.2em 0;
+}
+
+.gda-prose blockquote {
+  margin: 0.6em 0;
+  padding: 0.35em 0.85em;
+  border-left: 3px solid var(--ds-border-strong);
+  color: var(--ds-text-secondary);
+  background: var(--ds-bg-secondary);
+  border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0;
+}
+
+.gda-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--ds-bg-tertiary);
+  border: 1px solid var(--ds-border-default);
+  padding: 0.1em 0.38em;
+  border-radius: var(--radius-3xs);
+}
+
+.gda-prose pre {
+  margin: 0.65em 0;
+  padding: 0.85em 1em;
+  overflow-x: auto;
+  background: var(--ds-code-bg);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+
+.gda-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.65em 0;
+  font-size: var(--text-sm);
+}
+
+.gda-prose th,
+.gda-prose td {
+  border: 1px solid var(--ds-border-default);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.gda-prose th {
+  background: var(--ds-bg-secondary);
+  font-weight: 600;
+}
+
+.gda-prose a {
+  color: var(--ds-purple);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gda-prose mark.gda-search-hit {
+  background: color-mix(in oklab, var(--ds-warning) 35%, transparent);
+  color: var(--ds-text-primary);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Code block wrapper with language & copy button */
+.gda-code-block {
+  position: relative;
+  margin: 0.65em 0;
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--ds-code-bg);
+}
+
+.gda-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ds-text-muted);
+  background: var(--ds-bg-secondary);
+  border-bottom: 1px solid var(--ds-border-default);
+}
+
+.gda-code-block pre {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.gda-copy-btn {
+  background: transparent;
+  border: 1px solid var(--ds-border-default);
+  color: var(--ds-text-secondary);
+  border-radius: var(--radius-3xs);
+  padding: 2px 8px;
+  font-size: var(--text-xs);
+  transition: background-color 140ms var(--motion-ease-standard), color 140ms var(--motion-ease-standard);
+}
+
+.gda-copy-btn:hover {
+  background: var(--ds-bg-hover);
+  color: var(--ds-text-primary);
+}
+
+/* Status pulsing dot */
+@keyframes gda-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.gda-pulse {
+  animation: gda-pulse 1.6s var(--motion-ease-standard) infinite;
+}

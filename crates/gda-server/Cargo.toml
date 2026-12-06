@@ -1,0 +1,44 @@
+[package]
+name = "gda-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+dashmap.workspace = true
+directories.workspace = true
+dunce.workspace = true
+futures.workspace = true
+gda-agent.workspace = true
+gda-core.workspace = true
+gda-llm.workspace = true
+gda-mcp.workspace = true
+gda-skills.workspace = true
+gda-storage.workspace = true
+gda-tools.workspace = true
+hex.workspace = true
+ignore.workspace = true
+poem.workspace = true
+portable-pty.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+poem = { workspace = true, features = ["test"] }

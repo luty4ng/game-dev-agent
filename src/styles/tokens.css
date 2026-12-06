@@ -1,0 +1,86 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Cascadia Mono", monospace;
+  --font-scale: 1;
+  --text-xs: calc(11px * var(--font-scale));
+  --text-sm: calc(12px * var(--font-scale));
+  --text-base: calc(14px * var(--font-scale));
+  --text-lg: calc(16px * var(--font-scale));
+  --text-xl: calc(20px * var(--font-scale));
+
+  --radius-3xs: 4px;
+  --radius-2xs: 6px;
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --ds-toolbar-height: 40px;
+  --ds-window-controls-width: 138px;
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Spacing density defaults (comfortable) */
+  --ds-pad-x: 12px;
+  --ds-pad-y: 8px;
+  --ds-msg-gap: 16px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-bg-under: #000000;
+  --ds-bg-sidebar: #0d0d0d;
+  --ds-bg-primary: #181818;
+  --ds-bg-secondary: #212121;
+  --ds-bg-tertiary: #282828;
+  --ds-bg-composer: #212121;
+  --ds-bg-elevated: color-mix(in oklab, #212121 96%, transparent);
+  --ds-bg-hover: color-mix(in oklab, #ffffff 6%, transparent);
+  --ds-bg-active: color-mix(in oklab, #ffffff 10%, transparent);
+  --ds-settings-rail-bg: #121212;
+  --ds-text-primary: #ffffff;
+  --ds-text-secondary: color-mix(in oklab, #ffffff 70%, transparent);
+  --ds-text-muted: color-mix(in oklab, #ffffff 45%, transparent);
+  --ds-border-default: color-mix(in oklab, #ffffff 8%, transparent);
+  --ds-border-strong: color-mix(in oklab, #ffffff 14%, transparent);
+  --ds-accent: #ffffff;
+  --ds-accent-fg: #121212;
+  --ds-error: #ff6764;
+  --ds-warning: #ff8549;
+  --ds-purple: #c27aff;
+  --ds-success: #34d399;
+  --ds-code-bg: #111111;
+  --ds-diff-add-bg: color-mix(in oklab, #34d399 14%, transparent);
+  --ds-diff-del-bg: color-mix(in oklab, #ff6764 14%, transparent);
+  --ds-shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ds-bg-under: #f9f9f9;
+  --ds-bg-sidebar: #f3f3f3;
+  --ds-bg-primary: #ffffff;
+  --ds-bg-secondary: #f9f9f9;
+  --ds-bg-tertiary: #f3f3f3;
+  --ds-bg-composer: #ffffff;
+  --ds-bg-elevated: #ffffff;
+  --ds-bg-hover: color-mix(in oklab, #181818 5%, transparent);
+  --ds-bg-active: color-mix(in oklab, #181818 8%, transparent);
+  --ds-settings-rail-bg: #f5f5f5;
+  --ds-text-primary: #181818;
+  --ds-text-secondary: color-mix(in oklab, #181818 68%, transparent);
+  --ds-text-muted: color-mix(in oklab, #181818 45%, transparent);
+  --ds-border-default: color-mix(in oklab, #181818 9%, transparent);
+  --ds-border-strong: color-mix(in oklab, #181818 16%, transparent);
+  --ds-accent: #181818;
+  --ds-accent-fg: #ffffff;
+  --ds-error: #e02e2a;
+  --ds-warning: #e25507;
+  --ds-purple: #7c3aed;
+  --ds-success: #059669;
+  --ds-code-bg: #f6f6f7;
+  --ds-diff-add-bg: color-mix(in oklab, #059669 12%, transparent);
+  --ds-diff-del-bg: color-mix(in oklab, #e02e2a 12%, transparent);
+  --ds-shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.12);
+}

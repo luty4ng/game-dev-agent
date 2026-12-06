@@ -1,0 +1,21 @@
+:root[data-density="compact"] {
+  --ds-pad-x: 9px;
+  --ds-pad-y: 5px;
+  --ds-msg-gap: 10px;
+}
+
+:root[data-density="comfortable"] {
+  --ds-pad-x: 12px;
+  --ds-pad-y: 8px;
+  --ds-msg-gap: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
